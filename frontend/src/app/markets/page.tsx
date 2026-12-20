@@ -52,16 +52,18 @@ export default function MarketsPage() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return markets.filter((m) => {
-      if (filter !== "all" && m.config.category !== filter) return false;
-      if (!q) return true;
-      return (
-        m.config.name.toLowerCase().includes(q) ||
-        m.config.symbol.toLowerCase().includes(q) ||
-        m.config.protocolSource.toLowerCase().includes(q) ||
-        m.config.marketContractId.toLowerCase().includes(q)
-      );
-    });
+    return markets
+      .filter((m) => {
+        if (filter !== "all" && m.config.category !== filter) return false;
+        if (!q) return true;
+        return (
+          m.config.name.toLowerCase().includes(q) ||
+          m.config.symbol.toLowerCase().includes(q) ||
+          m.config.protocolSource.toLowerCase().includes(q) ||
+          m.config.marketContractId.toLowerCase().includes(q)
+        );
+      })
+      .sort((a, b) => Number(b.config.useRealUnderlying) - Number(a.config.useRealUnderlying));
   }, [markets, filter, query]);
 
   const totalLiquidityUnits = markets.reduce((acc, m) => acc + Number(m.totalSy) / 1e7, 0);
@@ -156,7 +158,14 @@ export default function MarketsPage() {
                                 {m.config.underlyingSymbol.slice(0, 3)}
                               </span>
                               <div>
-                                <div className="text-[14px] font-semibold text-text">{m.config.name}</div>
+                                <div className="flex items-center gap-2 text-[14px] font-semibold text-text">
+                                  <span>{m.config.name}</span>
+                                  {m.config.useRealUnderlying && (
+                                    <span className="rounded-[2px] border border-success/40 bg-success/10 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[1px] text-success">
+                                      Lock XLM
+                                    </span>
+                                  )}
+                                </div>
                                 <div className="font-mono text-[11px] text-textDim">{m.config.symbol}</div>
                               </div>
                             </div>

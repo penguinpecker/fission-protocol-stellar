@@ -83,31 +83,78 @@ export function daysUntil(expirySec: number): number {
   return Math.max(0, Math.ceil(diff / 86_400));
 }
 
+export function formatRpcError(err: unknown): string {
+  if (err instanceof Error) return err.message;
+  if (err && typeof err === "object") {
+    const rec = err as Record<string, unknown>;
+    if (typeof rec.message === "string") return rec.message;
+    try {
+      return JSON.stringify(rec);
+    } catch {
+      return "Soroban RPC error";
+    }
+  }
+  return typeof err === "string" ? err : "Transaction failed";
+}
+
+function isTransientRpcError(err: unknown): boolean {
+  const msg = formatRpcError(err).toLowerCase();
+  return (
+    msg.includes("preflight queue full") ||
+    msg.includes("-32004") ||
+    msg.includes("retry later") ||
+    msg.includes("rate limit") ||
+    msg.includes("429") ||
+    msg.includes("503") ||
+    msg.includes("timeout") ||
+    msg.includes("failed to fetch")
+  );
+}
+
+async function withRpcRetry<T>(fn: () => Promise<T>, maxAttempts = 4): Promise<T> {
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      return await fn();
+    } catch (e) {
+      lastErr = e;
+      if (attempt < maxAttempts - 1 && isTransientRpcError(e)) {
+        await new Promise((r) => setTimeout(r, 700 * (attempt + 1) + Math.floor(Math.random() * 350)));
+        continue;
+      }
+      throw new Error(formatRpcError(e));
+    }
+  }
+  throw new Error(formatRpcError(lastErr));
+}
+
 /** Read-only Soroban simulation (zero gas, no wallet needed). */
 export async function readContract<T>(
   contractId: string,
   method: string,
   args: StellarSdk.xdr.ScVal[] = []
 ): Promise<T> {
-  const server = getServer();
-  const account = new StellarSdk.Account(SIM_SOURCE, "0");
-  const contract = new StellarSdk.Contract(contractId);
-  const tx = new StellarSdk.TransactionBuilder(account, {
-    fee: "100",
-    networkPassphrase: PASSPHRASE,
-  })
-    .addOperation(contract.call(method, ...args))
-    .setTimeout(30)
-    .build();
+  return withRpcRetry(async () => {
+    const server = getServer();
+    const account = new StellarSdk.Account(SIM_SOURCE, "0");
+    const contract = new StellarSdk.Contract(contractId);
+    const tx = new StellarSdk.TransactionBuilder(account, {
+      fee: "100",
+      networkPassphrase: PASSPHRASE,
+    })
+      .addOperation(contract.call(method, ...args))
+      .setTimeout(30)
+      .build();
 
-  const sim = await server.simulateTransaction(tx);
-  if (StellarSdk.rpc.Api.isSimulationError(sim)) {
-    throw new Error(sim.error);
-  }
-  if (!sim.result) {
-    throw new Error(`No simulation result for ${method}`);
-  }
-  return StellarSdk.scValToNative(sim.result.retval) as T;
+    const sim = await server.simulateTransaction(tx);
+    if (StellarSdk.rpc.Api.isSimulationError(sim)) {
+      throw new Error(sim.error);
+    }
+    if (!sim.result) {
+      throw new Error(`No simulation result for ${method}`);
+    }
+    return StellarSdk.scValToNative(sim.result.retval) as T;
+  });
 }
 
 /** Signed Soroban write transaction on Stellar Testnet. */
@@ -119,20 +166,22 @@ export async function submitContractTx(params: {
   args: StellarSdk.xdr.ScVal[];
 }): Promise<{ hash: string; ledger: number; returnValue: unknown }> {
   const server = getServer();
-  const account = await server.getAccount(params.sourceAddress);
-  const contract = new StellarSdk.Contract(params.contractId);
-  const tx = new StellarSdk.TransactionBuilder(account, {
-    fee: "2000000",
-    networkPassphrase: PASSPHRASE,
-  })
-    .addOperation(contract.call(params.method, ...params.args))
-    .setTimeout(90)
-    .build();
+  const prepared = await withRpcRetry(async () => {
+    const account = await server.getAccount(params.sourceAddress);
+    const contract = new StellarSdk.Contract(params.contractId);
+    const tx = new StellarSdk.TransactionBuilder(account, {
+      fee: "2000000",
+      networkPassphrase: PASSPHRASE,
+    })
+      .addOperation(contract.call(params.method, ...params.args))
+      .setTimeout(90)
+      .build();
+    return server.prepareTransaction(tx);
+  });
 
-  const prepared = await server.prepareTransaction(tx);
   const signedXdr = await params.signTx(prepared.toXDR());
   const signedTx = StellarSdk.TransactionBuilder.fromXDR(signedXdr, PASSPHRASE);
-  const sent = await server.sendTransaction(signedTx);
+  const sent = await withRpcRetry(() => server.sendTransaction(signedTx), 3);
 
   if (sent.status === "ERROR") {
     throw new Error(`Transaction rejected: ${JSON.stringify(sent.errorResult ?? sent)}`);

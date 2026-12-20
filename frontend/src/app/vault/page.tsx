@@ -357,10 +357,10 @@ export default function VaultPage() {
                     Go to any market with <strong>Shielded ZK Mode ON</strong> to mint a private zkPT or zkYT note into the on-chain BN254 Poseidon Merkle tree.
                   </p>
                   <Link
-                    href="/markets/susdc-blend-90d"
+                    href="/markets/sxlm-staking-60d"
                     className="mt-5 inline-block rounded-xl bg-white px-6 py-3 font-mono text-[12.5px] font-semibold text-black hover:bg-white/90"
                   >
-                    Lock Shielded Fixed-Rate PT →
+                    Lock Native XLM &amp; Choose PT / YT / LP →
                   </Link>
                 </div>
               ) : (
