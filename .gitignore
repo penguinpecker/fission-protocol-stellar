@@ -1,0 +1,24 @@
+# Dependencies & build outputs
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/.wrangler/
+.wrangler/
+contracts/target/
+
+# Large intermediate circuit ceremony & duplicate build artifacts
+# (Final browser proving keys & WASM live in frontend/public/zk/, and Soroban VKs/test_proofs live in circuits/build/*.json)
+circuits/build/*.ptau
+circuits/build/*.r1cs
+circuits/build/*.zkey
+circuits/build/*_js/
+
+# Local secrets & deployer keypairs (NEVER commit)
+.env
+.env.*
+deployments/.deployer-*.json
+
+# OS / editor artifacts
+.DS_Store
+*.log
+*.tsbuildinfo

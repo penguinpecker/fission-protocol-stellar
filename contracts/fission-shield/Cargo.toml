@@ -1,0 +1,20 @@
+[package]
+name = "fission-shield"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+soroban-poseidon = "30.0.0"
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+fission-sy = { path = "../fission-sy" }
+fission-market = { path = "../fission-market" }
+fission-zk-verifier = { path = "../fission-zk-verifier" }
+serde_json = "1"
+hex = "0.4"

@@ -1,0 +1,245 @@
+{
+  "network": "testnet",
+  "protocolVersion": 30,
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "explorerBase": "https://stellar.expert/explorer/testnet",
+  "deployedAt": "2026-12-20T08:38:47.326Z",
+  "deployer": "GA5T523IUG2G6WUYJOBFY5D3TVFWTCLT7ZS7J52ENYINFMF6CS4XT4RG",
+  "unlinkableDemoRecipient": "GCZHW3QQKFN4KCKYXGTYGYRIRYCZPTYTXR6L6ANUILYCPWCLC5OVFDH7",
+  "auditorViewPubkeyHex": "e6cdd9befa6eadaa52700de5ba66f5ab667cc6ae3e3687d941fdcd90d5e35626",
+  "nativeXlmSac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "contracts": {
+    "zkVerifier": "CAZIZVUTPPHEUZ36XY2BFYB4M4AWG6EZJ37Q4QX27SUGTHFZ2HH4NBIN",
+    "shield": "CDBE4V7BDD76MINJUC5CHPAY5GO6XZUHR3PTZTZFEQ374ARG52NP4CHE"
+  },
+  "wasmHashes": {
+    "fission_sy": "69b12f9af1a948e952775739fb1660bb0e8f3548bfe4f097a172e9418d7730c0",
+    "fission_market": "e9b7e9ed5c077a92f360bde8705a6c486dcc4677c65895d1556dd49d551df26c",
+    "fission_zk_verifier": "4dec2e4c9bea026ed9964638d518257c6883867c49f9147f9569ce11d2fcfa2d",
+    "fission_shield": "2ce0b712f31f194ae4aeeaac7ebc2b9ca9cf32d266f9ed9135c99694b6970a16"
+  },
+  "markets": [
+    {
+      "id": 1,
+      "slug": "susdc-blend-90d",
+      "name": "sUSDC Blend · 90d",
+      "symbol": "PT-sUSDC-MAR27",
+      "syName": "Fission Blend USDC",
+      "sySymbol": "SY-sUSDC",
+      "underlyingSymbol": "USDC",
+      "protocolSource": "Blend v2 Pool",
+      "category": "Stablecoin",
+      "useRealUnderlying": false,
+      "expiry": 1805531697,
+      "syContractId": "CCHIW7VN57ZQM3UIUVG63Y74KSBAYBOWZZJXY5CXO5JUTBV527KTRKT5",
+      "marketContractId": "CCGSVMJKNL4FSFGRKFQFMYUCSSI4BO3M4QFRZ37WRKO5ZKMAPM36JC7N"
+    },
+    {
+      "id": 2,
+      "slug": "ylds-tbill-180d",
+      "name": "YLDS T-Bill · 180d",
+      "symbol": "PT-YLDS-JUN27",
+      "syName": "Fission US T-Bill Yield",
+      "sySymbol": "SY-YLDS",
+      "underlyingSymbol": "YLDS",
+      "protocolSource": "Tokenized US Treasury",
+      "category": "RWA / T-Bill",
+      "useRealUnderlying": false,
+      "expiry": 1813307697,
+      "syContractId": "CCL7U2KYYO7SQR5HTE77JCORXUBGVHDVPSCTZRIM4GCVJOA4CTVDYUQM",
+      "marketContractId": "CBLDJP35L6YLS5NX2TTS4QBIVJE7GSGWUYX65UMTHSPUYHWN4JQXFJNW"
+    },
+    {
+      "id": 3,
+      "slug": "sxlm-staking-60d",
+      "name": "sXLM Native · 60d",
+      "symbol": "PT-sXLM-FEB27",
+      "syName": "Fission Native XLM Yield",
+      "sySymbol": "SY-sXLM",
+      "underlyingSymbol": "XLM",
+      "protocolSource": "Native XLM SAC",
+      "category": "Native XLM",
+      "useRealUnderlying": true,
+      "expiry": 1802939697,
+      "syContractId": "CCIKLHVU2ZETAOPQVVWEHT7DMS5KNUSU2XGJVWZZCHJJRRZ4Q7ZFAUQ7",
+      "marketContractId": "CB7KM6H7RIKNVZA3XJHMBJ7J66RMWNPS4AIOJTIW4VMB5NDH54L2DS2L"
+    }
+  ],
+  "verifiedTransactions": [
+    {
+      "step": "verifier.initialize",
+      "hash": "2d90e8da0d50b57995fa1167607956cd8d4498e2b3fd87eacffc333ef28a7ef4",
+      "ledger": 6346414,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/2d90e8da0d50b57995fa1167607956cd8d4498e2b3fd87eacffc333ef28a7ef4"
+    },
+    {
+      "step": "verifier.set_vk(unshield)",
+      "hash": "08e692a2fa7f949bf9eeff21a335a3cc0b9836160c2f968c18b7e364c958f2ab",
+      "ledger": 6346415,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/08e692a2fa7f949bf9eeff21a335a3cc0b9836160c2f968c18b7e364c958f2ab"
+    },
+    {
+      "step": "verifier.set_vk(transfer)",
+      "hash": "d143c55855ff01e7977b7c5b9f8ba4a87364f692dff8e505c2112a398fa46c33",
+      "ledger": 6346416,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/d143c55855ff01e7977b7c5b9f8ba4a87364f692dff8e505c2112a398fa46c33"
+    },
+    {
+      "step": "shield.initialize",
+      "hash": "c6ea0e35a123062c3fbfc3009070767683aaeb74df631701e65ea8805948ca3e",
+      "ledger": 6346417,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/c6ea0e35a123062c3fbfc3009070767683aaeb74df631701e65ea8805948ca3e"
+    },
+    {
+      "step": "shield.register_auditor_key",
+      "hash": "25fcc3f9c9bc31fa0e521edaf0b2f07bd22c45d06427766c13971035cf62104d",
+      "ledger": 6346418,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/25fcc3f9c9bc31fa0e521edaf0b2f07bd22c45d06427766c13971035cf62104d"
+    },
+    {
+      "step": "sy1.initialize",
+      "hash": "7ccf0680ec5521b3fbab06b6b180b6ad3bb7e0273a6b5a785ac77bbc7959dada",
+      "ledger": 6346423,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/7ccf0680ec5521b3fbab06b6b180b6ad3bb7e0273a6b5a785ac77bbc7959dada"
+    },
+    {
+      "step": "market1.initialize",
+      "hash": "45301113b2708c8127a57041d8d7ea2d75668a2b9891a01873eba4ec08cd4e02",
+      "ledger": 6346424,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/45301113b2708c8127a57041d8d7ea2d75668a2b9891a01873eba4ec08cd4e02"
+    },
+    {
+      "step": "sy1.faucet_mint",
+      "hash": "1cba169144f7c21fcf06a4363f65129c059212bcb66c19c9f01bbdfe3703288c",
+      "ledger": 6346425,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/1cba169144f7c21fcf06a4363f65129c059212bcb66c19c9f01bbdfe3703288c"
+    },
+    {
+      "step": "market1.mint_py",
+      "hash": "288341df17859daf92688b7aaa35c7bffacf9fe1f1073b909c9d3d70ac947f91",
+      "ledger": 6346426,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/288341df17859daf92688b7aaa35c7bffacf9fe1f1073b909c9d3d70ac947f91"
+    },
+    {
+      "step": "market1.add_liquidity",
+      "hash": "90d445cc7e9bde039ce5bee1d2a071a2d73ad668efd6382b59492388a1cf498a",
+      "ledger": 6346427,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/90d445cc7e9bde039ce5bee1d2a071a2d73ad668efd6382b59492388a1cf498a"
+    },
+    {
+      "step": "shield.register_market(1)",
+      "hash": "9c087b3aedaa3dfdce09e051e34f9f0de680f5ea1ad95536caaff518114fb674",
+      "ledger": 6346428,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/9c087b3aedaa3dfdce09e051e34f9f0de680f5ea1ad95536caaff518114fb674"
+    },
+    {
+      "step": "sy2.initialize",
+      "hash": "4f3192191b51ea1259c7ae4c64f9737f9dbf19ffcd25d35c82fafcef17c488ba",
+      "ledger": 6346433,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4f3192191b51ea1259c7ae4c64f9737f9dbf19ffcd25d35c82fafcef17c488ba"
+    },
+    {
+      "step": "market2.initialize",
+      "hash": "4871081750809e5ee4ef75476da0c246345cbcebe537679c62bfcc3e73e2a08a",
+      "ledger": 6346434,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/4871081750809e5ee4ef75476da0c246345cbcebe537679c62bfcc3e73e2a08a"
+    },
+    {
+      "step": "sy2.faucet_mint",
+      "hash": "b5f7895768153e548870a94aab716dc820106b6018aad3a1e874bb41473644b1",
+      "ledger": 6346435,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/b5f7895768153e548870a94aab716dc820106b6018aad3a1e874bb41473644b1"
+    },
+    {
+      "step": "market2.mint_py",
+      "hash": "9c7585c23780c45743064b4a2a4b21cc500d03518e43b51a13820c9f3799d71e",
+      "ledger": 6346436,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/9c7585c23780c45743064b4a2a4b21cc500d03518e43b51a13820c9f3799d71e"
+    },
+    {
+      "step": "market2.add_liquidity",
+      "hash": "64b499a6bb236ca0a3be008af58b9aa0eb079d7b80bb449121e301b597296b26",
+      "ledger": 6346437,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/64b499a6bb236ca0a3be008af58b9aa0eb079d7b80bb449121e301b597296b26"
+    },
+    {
+      "step": "shield.register_market(2)",
+      "hash": "e2eb4045ec803ecfb9ba60ee2d3d8ff2deb70196697e63221567c447c2df0aa8",
+      "ledger": 6346438,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/e2eb4045ec803ecfb9ba60ee2d3d8ff2deb70196697e63221567c447c2df0aa8"
+    },
+    {
+      "step": "sy3.initialize",
+      "hash": "d6bf32e27efe48c05736d096c640259702dd199bb4693fe2829626d6874a81a9",
+      "ledger": 6346443,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/d6bf32e27efe48c05736d096c640259702dd199bb4693fe2829626d6874a81a9"
+    },
+    {
+      "step": "market3.initialize",
+      "hash": "08d5713ba45e6c148963b06a2319a7a7fa2e65a6c56d9bf87dc6ed8f56d3b5c1",
+      "ledger": 6346444,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/08d5713ba45e6c148963b06a2319a7a7fa2e65a6c56d9bf87dc6ed8f56d3b5c1"
+    },
+    {
+      "step": "sy3.deposit_real_xlm",
+      "hash": "95a30c4025e6df498b2bf71d3a341a5c2020955b662b4ffbe01eeeee04b3cb5d",
+      "ledger": 6346445,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/95a30c4025e6df498b2bf71d3a341a5c2020955b662b4ffbe01eeeee04b3cb5d"
+    },
+    {
+      "step": "market3.mint_py",
+      "hash": "2dacc0212d3c327fa908a942caa9477f4accadaa21e04faeafd4f4662b9cc9f1",
+      "ledger": 6346446,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/2dacc0212d3c327fa908a942caa9477f4accadaa21e04faeafd4f4662b9cc9f1"
+    },
+    {
+      "step": "market3.add_liquidity",
+      "hash": "194c3014d5c966c60e8926e071e441af3a53339b68e85ff3a343329099b24812",
+      "ledger": 6346447,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/194c3014d5c966c60e8926e071e441af3a53339b68e85ff3a343329099b24812"
+    },
+    {
+      "step": "shield.register_market(3)",
+      "hash": "40d8110c5fca06b7b24f1569c0f135487bc7ccc6d6995bc9a8f24e1cfc67d757",
+      "ledger": 6346448,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/40d8110c5fca06b7b24f1569c0f135487bc7ccc6d6995bc9a8f24e1cfc67d757"
+    },
+    {
+      "step": "demo.faucet_sy",
+      "hash": "04a1429dc4195e48e73a1a9251417e631906242a21402fc3410783990b6e5499",
+      "ledger": 6346449,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/04a1429dc4195e48e73a1a9251417e631906242a21402fc3410783990b6e5499"
+    },
+    {
+      "step": "live_zk.shield_buy_pt",
+      "hash": "060a93916f9dde0a2e63fb8401b3347ea05be85324b7ed9c21c6e1a1fcfddff2",
+      "ledger": 6346450,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/060a93916f9dde0a2e63fb8401b3347ea05be85324b7ed9c21c6e1a1fcfddff2"
+    },
+    {
+      "step": "live_zk.private_transfer",
+      "hash": "a9329681563046f5a1adb49acd5a9a07b26059d166e705b3816377cac8514e19",
+      "ledger": 6346451,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/a9329681563046f5a1adb49acd5a9a07b26059d166e705b3816377cac8514e19"
+    },
+    {
+      "step": "live_zk.unshield_redeem",
+      "hash": "c28d2e7112239602167024ca798ce3499a8f117babad658a6a6a3ed3330c0e0e",
+      "ledger": 6346452,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/c28d2e7112239602167024ca798ce3499a8f117babad658a6a6a3ed3330c0e0e"
+    },
+    {
+      "step": "live_amm.swap_sy_for_yt",
+      "hash": "f3fa4be8d4a53a551d548a2dacb047990594953f6ba8d2bc4b36dff636cc723c",
+      "ledger": 6346453,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/f3fa4be8d4a53a551d548a2dacb047990594953f6ba8d2bc4b36dff636cc723c"
+    },
+    {
+      "step": "live_yield.accrue_yield",
+      "hash": "2a42961522e25decf0424b8025010d6656d8d7887775b2cf439d57d425de701b",
+      "ledger": 6346454,
+      "explorerUrl": "https://stellar.expert/explorer/testnet/tx/2a42961522e25decf0424b8025010d6656d8d7887775b2cf439d57d425de701b"
+    }
+  ]
+}
