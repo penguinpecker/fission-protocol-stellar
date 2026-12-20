@@ -12,9 +12,9 @@ Yield Splitting (`SY → PT + YT`) · Pendle V2 Time-Decaying Logit AMM · Nativ
 
 ## Why Fission Exists
 
-Public fixed-rate yield markets expose institutional treasuries, market makers, and RWA desks to front-running, copy-trading, and balance-sheet surveillance — every fixed-rate lock, yield hedge, and maturity size is broadcast in plaintext on-chain.
+Public fixed rate yield markets expose institutional treasuries, market makers, and RWA desks to front running, copy trading, and balance sheet surveillance. Every fixed rate lock, yield hedge, and maturity size is broadcast in plaintext on chain.
 
-**Fission Protocol** brings a full Pendle V2 yield tokenization engine to Stellar and wraps every fixed-rate PT lock, leveraged YT trade, split, private transfer, and unlinkable exit in **real, on-chain verified Protocol 30 BN254 Groth16 zero-knowledge proofs** — while giving institutions optional **selective-disclosure Auditor View Keys** for compliance reporting.
+**Fission Protocol** brings a full Pendle V2 yield tokenization engine to Stellar and wraps every fixed rate PT lock, leveraged YT trade, split, private transfer, and unlinkable exit in **real, on chain verified Protocol 30 BN254 Groth16 zero knowledge proofs**, while giving institutions optional **selective disclosure Auditor View Keys** for compliance reporting.
 
 ---
 
@@ -56,8 +56,8 @@ flowchart LR
 
 ### 2. Yield Tokenization (`SY → PT + YT`) & Pendle V2 Logit AMM (`fission-market`)
 Every unit of `SY` splits into two complementary primitives maturing at a fixed timestamp `expiry`:
-- **Principal Token (`PT`)** — Trades at a discount to `SY` and converges smoothly to `1.00 SY` at maturity, locking in a **fixed APY**.
-- **Yield Token (`YT`)** — Streams 100% of the floating yield accrued by the underlying `SY` until maturity, giving **leveraged exposure to yield rates** via an atomic flash-split (`swap_sy_for_yt`).
+- **Principal Token (`PT`):** Trades at a discount to `SY` and converges smoothly to `1.00 SY` at maturity, locking in a **fixed APY**.
+- **Yield Token (`YT`):** Streams 100% of the floating yield accrued by the underlying `SY` until maturity, giving **leveraged exposure to yield rates** via an atomic flash-split (`swap_sy_for_yt`).
 
 Instead of a constant-product `x · y = k` curve (which causes severe impermanent loss on maturing bonds), `FissionMarket` implements **Pendle V2's time-decaying Logit-Curve AMM** in 128-bit safe fixed-point Rust ([`math.rs`](./contracts/fission-market/src/math.rs)):
 
@@ -77,7 +77,7 @@ When **Shielded ZK Mode** is toggled **ON**, trades route through `FissionShield
    commitment = Poseidon4(amount, noteTag, secret, nullifier)
    ```
 2. `FissionShield` executes the swap/split against `FissionMarket` using scoped `env.authorize_as_current_contract(...)`, custodies the resulting `PT`/`YT`, and inserts `commitment` into its **depth-16 incremental BN254 Poseidon Merkle tree** (capacity `2^16 = 65,536` notes, maintaining a 32-root history ring buffer).
-3. On-chain observers see only the opaque 32-byte Poseidon commitment — never who owns the position or how large subsequent private splits are.
+3. On-chain observers see only the opaque 32-byte Poseidon commitment, never who owns the position or how large subsequent private splits are.
 
 ### 4. Private 1-to-2 Transfers & Unlinkable Exits (In-Browser BN254 Groth16)
 
@@ -132,7 +132,7 @@ Privacy without compliance locks out institutions. Fission supports optional **r
 
 Open **https://fission-stellar.pages.dev**:
 
-1. **Connect Wallet (1 Click):** Click **Connect Wallet → Instant Testnet Wallet** (auto-generates an Ed25519 keypair and funds `10,000 XLM` via Stellar Testnet Friendbot — or connect **Freighter** on Testnet).
+1. **Connect Wallet (1 Click):** Click **Connect Wallet -> Instant Testnet Wallet** (auto-generates an Ed25519 keypair and funds `10,000 XLM` via Stellar Testnet Friendbot, or connect **Freighter** on Testnet).
 2. **Mint or Wrap Yield Collateral:** Go to **Markets → sUSDC Blend · 90d** and click **`+ Mint 2,500 Testnet SY-sUSDC`** (or go to **sXLM Native · 60d** and click **`+ Wrap 250 Native XLM → SY`** to deposit real native XLM SAC).
 3. **Lock Shielded Fixed-Rate PT:** Keep **Shielded ZK Mode: ON · BN254** and **Auditor View-Key Envelope** checked, enter an amount (e.g. `300`), and click **Lock Shielded Fixed-Rate zkPT**.
 4. **Generate a Live In-Browser BN254 Groth16 Proof:** Go to **Private Vault**, select your unspent `zkPT` note, and run:
@@ -163,7 +163,7 @@ All 8 deployed contracts were verified bit-for-bit against local release WASM ar
 
 | Action | Ledger | Stellar Expert |
 | --- | --- | --- |
-| `verifier.set_vk(unshield)` + `set_vk(transfer)` | `#6346415`–`#6346416` | [`08e692a2…958f2ab`](https://stellar.expert/explorer/testnet/tx/08e692a2fa7f949bf9eeff21a335a3cc0b9836160c2f968c18b7e364c958f2ab) · [`d143c558…a46c33`](https://stellar.expert/explorer/testnet/tx/d143c55855ff01e7977b7c5b9f8ba4a87364f692dff8e505c2112a398fa46c33) |
+| `verifier.set_vk(unshield)` + `set_vk(transfer)` | `#6346415` to `#6346416` | [`08e692a2…958f2ab`](https://stellar.expert/explorer/testnet/tx/08e692a2fa7f949bf9eeff21a335a3cc0b9836160c2f968c18b7e364c958f2ab) · [`d143c558…a46c33`](https://stellar.expert/explorer/testnet/tx/d143c55855ff01e7977b7c5b9f8ba4a87364f692dff8e505c2112a398fa46c33) |
 | `shield.shield_buy_pt` (1,000 SY → shielded PT note) | `#6346450` | [`060a9391…cfddff2`](https://stellar.expert/explorer/testnet/tx/060a93916f9dde0a2e63fb8401b3347ea05be85324b7ed9c21c6e1a1fcfddff2) |
 | `shield.private_transfer` (**BN254 Groth16 verified on-chain**) | `#6346451` | [`a9329681…8514e19`](https://stellar.expert/explorer/testnet/tx/a9329681563046f5a1adb49acd5a9a07b26059d166e705b3816377cac8514e19) |
 | `shield.unshield_redeem` (**650 PT → unlinkable wallet, Groth16 verified**) | `#6346452` | [`c28d2e71…330c0e0e`](https://stellar.expert/explorer/testnet/tx/c28d2e7112239602167024ca798ce3499a8f117babad658a6a6a3ed3330c0e0e) |
@@ -220,7 +220,7 @@ cd contracts
 stellar contract build
 ```
 
-### 3. Rebuild ZK Circuits & Proving Keys (Optional — artifacts pre-included)
+### 3. Rebuild ZK Circuits & Proving Keys (Optional, artifacts pre-included)
 ```bash
 cd circuits
 npm install

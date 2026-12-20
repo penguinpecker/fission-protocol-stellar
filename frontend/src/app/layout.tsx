@@ -3,9 +3,9 @@ import { Providers } from "@/components/Providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Fission Protocol — Private Yield Tokenization on Stellar",
+  title: "Fission Protocol | Private Yield Tokenization on Stellar",
   description:
-    "Split yield. Trade time. Stay private. Fixed-rate PT, leveraged YT, and BN254 Groth16 shielded markets on Stellar Protocol 30.",
+    "Split yield. Trade time. Stay private. Fixed rate PT, leveraged YT, and BN254 Groth16 shielded markets on Stellar Protocol 30.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

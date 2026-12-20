@@ -82,7 +82,7 @@ export default function MarketsPage() {
                 Private yield <span className="font-serif italic">markets</span>
               </h1>
               <p className="mt-1.5 max-w-[640px] font-mono text-[13px] text-textSec">
-                Each market splits a Stellar yield-bearing asset into fixed-rate PT and variable YT — tradeable publicly or shielded via BN254 Groth16.
+                Each market splits a Stellar yield bearing asset into fixed rate PT and variable YT, tradeable publicly or shielded via BN254 Groth16.
               </p>
             </div>
 

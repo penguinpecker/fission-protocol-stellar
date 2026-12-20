@@ -309,7 +309,7 @@ export default function VaultPage() {
               Shielded <span className="font-serif italic">positions</span>
             </h1>
             <p className="mt-1.5 max-w-[650px] font-mono text-[13px] text-textSec">
-              Generate real BN254 Groth16 proofs in your browser to transfer or unshield PT/YT notes privately — or switch to Auditor Mode to decrypt authorized treasury positions.
+              Generate real BN254 Groth16 proofs in your browser to transfer or unshield PT and YT notes privately, or switch to Auditor Mode to decrypt authorized treasury positions.
             </p>
           </div>
 
@@ -429,7 +429,7 @@ export default function VaultPage() {
                   // PUBLIC_ONCHAIN_MERKLE_LEAVES (WHAT EXTERNAL OBSERVERS SEE)
                 </div>
                 <p className="mt-1.5 text-[12px] text-textSec">
-                  Public explorers only see opaque BN254 Poseidon hashes — zero amounts, zero owners.
+                  Public explorers only see opaque BN254 Poseidon hashes with zero amounts and zero owners.
                 </p>
                 <div className="mt-3 max-h-[210px] space-y-1.5 overflow-y-auto font-mono text-[11px]">
                   {onChainNotes.map((r) => (

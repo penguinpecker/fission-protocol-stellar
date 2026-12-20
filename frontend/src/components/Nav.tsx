@@ -97,7 +97,7 @@ export function Nav() {
 
         <div className="flex flex-shrink-0 items-center gap-1.5 sm:gap-2.5">
           <span className="hidden items-center gap-2 rounded-[2px] border border-border px-2.5 py-1.5 font-mono text-[11px] text-textSec sm:inline-flex">
-            <span className="term-pulse-dot inline-block size-[6px] rounded-full bg-accent" />
+            <span className="term-pulse-dot inline-block size-[6px] rounded-full bg-white" />
             STELLAR · P30
           </span>
 

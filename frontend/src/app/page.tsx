@@ -14,7 +14,7 @@ const STRATEGIES = [
     riskTone: "text-success",
     Icon: LockIcon,
     summary:
-      "Lock a known fixed APY on Stellar yield-bearing assets. Buy PT at a discount on the Pendle logit curve and shield the note inside our BN254 Poseidon Merkle tree — redeem 1:1 to any fresh address at maturity.",
+      "Lock a known fixed APY on Stellar yield bearing assets. Buy PT at a discount on the Pendle logit curve and shield the note inside our BN254 Poseidon Merkle tree. Redeem 1:1 to any fresh address at maturity.",
     example: [
       ["Buy", "1,000 SY → ~1,020 PT"],
       ["Shield", "BN254 Poseidon commitment"],
@@ -62,30 +62,30 @@ const STRATEGIES = [
 const STREAMS = [
   {
     id: "underlying",
-    title: "Stream A — Underlying RWA & DeFi Yield",
+    title: "Stream A: Underlying RWA & DeFi Yield",
     subtitle: "100% to YT holders",
-    rate: "5.15% – 8.40% live APY",
+    rate: "5.15% to 8.40% live APY",
     description:
-      "Standardized Yield (SY) wraps Stellar yield sources — Blend v2 USDC pools, tokenized US T-Bills (YLDS), and native XLM staking. As exchangeRate rises monotonically, 100% of the yield delta streams to YT holders.",
+      "Standardized Yield (SY) wraps Stellar yield sources including Blend v2 USDC pools, tokenized US Treasury bills (YLDS), and native XLM staking. As exchangeRate rises monotonically, 100% of the yield delta streams to YT holders.",
   },
   {
     id: "amm",
-    title: "Stream B — Fission Logit AMM Swap Fees",
+    title: "Stream B: Fission Logit AMM Swap Fees",
     subtitle: "99% to LPs, 1% to treasury",
-    rate: "Time-decaying logit fee",
+    rate: "Time decaying logit fee",
     description:
-      "Every PT↔SY trade along our Pendle V2 time-decaying logit curve charges a maturity-scaled fee. 99% compounds automatically into LP reserves while PT smoothly converges to 1.00 SY at expiry.",
+      "Every PT/SY trade along our Pendle V2 time decaying logit curve charges a maturity scaled fee. 99% compounds automatically into LP reserves while PT smoothly converges to 1.00 SY at expiry.",
   },
 ];
 
 const FAQ = [
   {
-    q: "Is the zero-knowledge verification actually on-chain on Stellar?",
-    a: "Yes — zero mocks. Every private transfer and unlinkable unshield generates a real BN254 Groth16 proof in your browser (~900ms via snarkjs) and verifies it natively on Stellar Protocol 30 using env.crypto().bn254().g1_msm() and pairing_check().",
+    q: "Is the zero knowledge verification actually on chain on Stellar?",
+    a: "Yes, with zero mocks. Every private transfer and unlinkable unshield generates a real BN254 Groth16 proof in your browser (~900ms via snarkjs) and verifies it natively on Stellar Protocol 30 using env.crypto().bn254().g1_msm() and pairing_check().",
   },
   {
-    q: "How does the on-chain Merkle tree stay synchronized with the ZK circuit?",
-    a: "FissionShield uses Stellar's official soroban-poseidon v30.0.0 host-backed BN254 Poseidon sponge (t=3, matching circomlib bit-for-bit) across a depth-16 incremental Merkle tree with a 32-root history ring buffer.",
+    q: "How does the on chain Merkle tree stay synchronized with the ZK circuit?",
+    a: "FissionShield uses Stellar's official soroban-poseidon v30.0.0 host backed BN254 Poseidon sponge (t=3, matching circomlib bit for bit) across a depth 16 incremental Merkle tree with a 32 root history ring buffer.",
   },
   {
     q: "How do Auditor View Keys keep institutional privacy compliant?",
@@ -93,7 +93,7 @@ const FAQ = [
   },
   {
     q: "How can I test live on Stellar Testnet right now without setup?",
-    a: "Click Connect Wallet → Instant Testnet Wallet. It creates an Ed25519 Testnet keypair, funds it via Friendbot with 10,000 XLM, and lets you mint testnet SY, lock shielded PT, run a real in-browser Groth16 private transfer, and verify the TX on Stellar Expert.",
+    a: "Click Connect Wallet then Instant Testnet Wallet. It creates an Ed25519 Testnet keypair, funds it via Friendbot with 10,000 XLM, and lets you mint testnet SY, lock shielded PT, run a real in browser Groth16 private transfer, and verify the TX on Stellar Expert.",
   },
 ];
 
@@ -117,7 +117,7 @@ function Hero() {
     <section className="relative overflow-hidden border-b border-border">
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[920px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(125,211,252,0.13),transparent_60%)] blur-2xl"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[920px] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.08),transparent_60%)] blur-2xl"
       />
       <div
         aria-hidden
@@ -131,13 +131,13 @@ function Hero() {
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 animate-[pulseGlow_3.5s_ease-in-out_infinite] rounded-full blur-2xl"
-              style={{ background: "radial-gradient(circle, rgba(125,211,252,0.28), transparent 60%)" }}
+              style={{ background: "radial-gradient(circle, rgba(255,255,255,0.18), transparent 60%)" }}
             />
           </div>
         </div>
 
-        <div className="mb-5 inline-flex animate-[fadeUp_0.6s_ease-out_0.1s_both] items-center gap-2 rounded-full border border-borderHover bg-white/[0.03] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[1.6px] text-accent">
-          <span className="term-pulse-dot inline-block size-1.5 rounded-full bg-accent" />
+        <div className="mb-5 inline-flex animate-[fadeUp_0.6s_ease-out_0.1s_both] items-center gap-2 rounded-full border border-borderHover bg-white/[0.03] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[1.6px] text-textSec">
+          <span className="term-pulse-dot inline-block size-1.5 rounded-full bg-white" />
           Stellar Protocol 30 · Native BN254 Groth16 Privacy
         </div>
 
@@ -149,7 +149,7 @@ function Hero() {
         </h1>
 
         <p className="mt-6 max-w-[640px] animate-[fadeUp_0.6s_ease-out_0.3s_both] text-[15px] font-light leading-[1.55] text-textSec sm:mt-7 sm:text-[18px]">
-          Private Pendle-style yield markets on Stellar. Tokenize Blend, T-Bill, and native XLM yields into shielded fixed-rate PT and leveraged YT — verified on-chain with BN254 Groth16 proofs and selective auditor view keys.
+          Private fixed rate and leveraged yield markets on Stellar. Tokenize Blend, Treasury bill, and native XLM yields into shielded PT and YT, verified on chain with BN254 Groth16 proofs and selective auditor view keys.
         </p>
 
         <div className="mt-8 flex animate-[fadeUp_0.6s_ease-out_0.4s_both] flex-wrap justify-center gap-3 sm:mt-10">
@@ -161,13 +161,13 @@ function Hero() {
           </Link>
           <Link
             href="/vault"
-            className="rounded-xl border border-accent/40 bg-accent/[0.06] px-6 py-[14px] text-[14.5px] font-medium text-accent transition hover:border-accent hover:bg-accent/[0.12] sm:px-7 sm:py-[15px] sm:text-[15px]"
+            className="rounded-xl border border-borderHover bg-white/[0.04] px-6 py-[14px] text-[14.5px] font-medium text-text transition hover:border-white/30 hover:bg-white/[0.08] sm:px-7 sm:py-[15px] sm:text-[15px]"
           >
             Private Vault & Auditor
           </Link>
           <Link
             href="/whitepaper"
-            className="rounded-xl border border-borderHover px-6 py-[14px] text-[14.5px] font-medium text-text transition hover:bg-white/[0.05] sm:px-7 sm:py-[15px] sm:text-[15px]"
+            className="rounded-xl border border-borderHover px-6 py-[14px] text-[14.5px] font-medium text-textSec transition hover:bg-white/[0.05] hover:text-text sm:px-7 sm:py-[15px] sm:text-[15px]"
           >
             Whitepaper
           </Link>
@@ -216,7 +216,7 @@ function MechanicsSection() {
               <StepNumber n={2} />
               <h3 className="mb-2 mt-3 text-[15px] font-semibold text-text">Shield &amp; Split</h3>
               <p>
-                Split 1 SY → 1 PT + 1 YT or lock a fixed APY on the Pendle logit curve — committing your position directly into our on-chain BN254 Poseidon Merkle tree.
+                Split 1 SY into 1 PT + 1 YT or lock a fixed APY on the Pendle logit curve, committing your position directly into our on chain BN254 Poseidon Merkle tree.
               </p>
             </div>
             <div>
@@ -238,11 +238,11 @@ function SplitDiagram() {
     <svg viewBox="0 0 760 215" className="mx-auto block w-full max-w-[760px]" fill="none">
       <defs>
         <linearGradient id="line-pt" x1="210" y1="100" x2="520" y2="55">
-          <stop offset="0" stopColor="rgba(125,211,252,0.7)" />
+          <stop offset="0" stopColor="rgba(255,255,255,0.5)" />
           <stop offset="1" stopColor="rgba(134,239,172,0.75)" />
         </linearGradient>
         <linearGradient id="line-yt" x1="210" y1="100" x2="520" y2="145">
-          <stop offset="0" stopColor="rgba(125,211,252,0.7)" />
+          <stop offset="0" stopColor="rgba(255,255,255,0.5)" />
           <stop offset="1" stopColor="rgba(251,191,36,0.75)" />
         </linearGradient>
         <radialGradient id="orb-sy" cx="0.5" cy="0.5" r="0.5">
@@ -261,10 +261,10 @@ function SplitDiagram() {
       </text>
 
       {/* Shield Gate in middle */}
-      <path d="M 172 100 L 295 100" stroke="rgba(125,211,252,0.5)" strokeWidth="1.5" strokeDasharray="4 4" />
+      <path d="M 172 100 L 295 100" stroke="rgba(255,255,255,0.4)" strokeWidth="1.5" strokeDasharray="4 4" />
       <g transform="translate(345,100)">
-        <rect x="-46" y="-28" width="92" height="56" rx="10" fill="rgba(125,211,252,0.08)" stroke="rgba(125,211,252,0.45)" strokeWidth="1.4" />
-        <text textAnchor="middle" y="-4" className="fill-accent font-mono text-[11px] font-semibold">ZK SHIELD</text>
+        <rect x="-46" y="-28" width="92" height="56" rx="10" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.28)" strokeWidth="1.4" />
+        <text textAnchor="middle" y="-4" className="fill-text font-mono text-[11px] font-semibold">ZK SHIELD</text>
         <text textAnchor="middle" y="14" className="fill-textDim font-mono text-[9.5px]">BN254 · P30</text>
       </g>
 
@@ -310,7 +310,7 @@ function PrivacySection() {
               Icon: ShieldIcon,
               tag: "ON-CHAIN PAIRING",
               title: "Native BN254 Groth16",
-              body: "Two compiled Circom 2.1 circuits (4,788 & 5,515 constraints) prove Merkle membership, value conservation, and recipient binding — verified natively on Stellar Protocol 30 host functions.",
+              body: "Two compiled Circom 2.1 circuits (4,788 & 5,515 constraints) prove Merkle membership, value conservation, and recipient binding, verified natively on Stellar Protocol 30 host functions.",
             },
             {
               Icon: KeyIcon,

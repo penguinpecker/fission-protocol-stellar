@@ -710,7 +710,7 @@ export function MarketTradeClient({ slug }: { slug: string }) {
                         type="checkbox"
                         checked={attachAuditor}
                         onChange={(e) => setAttachAuditor(e.target.checked)}
-                        className="accent-sky-300"
+                        className="accent-white"
                       />
                     </label>
                   )}

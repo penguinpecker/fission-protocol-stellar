@@ -19,7 +19,7 @@ const config: Config = {
         success: "#86efac",
         error: "#f87171",
         warning: "#fbbf24",
-        accent: "#7dd3fc",
+        accent: "#e4e4e7",
       },
       fontFamily: {
         sans: ["Outfit", "ui-sans-serif", "system-ui", "sans-serif"],
